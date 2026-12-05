@@ -1,86 +1,94 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My first Vue page</title>
-  <link rel="stylesheet" href="css/style.css?version=o.1">
+    <title>My first Vue page</title>
+    <link rel="stylesheet" href="css/style.css?version=0.1">
 </head>
 <body>
 
-<h1>Vue Example</h1>
-
-<p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
-
 <div id="app">
-  {{ message }}
-</div>
-  <h1>Example 'v-for' to create images and text</h1>
-<p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
 
-<div id="app">
-  <div>
-    <figure v-for="x in manyFoods">
-      <img v-bind:src="x.url">
-      <figcaption>{{ x.name }}</figcaption>
-    </figure>
-  </div>
-  
+    <h1>Vue Example</h1>
 
-</div>
-<div class="container">
+    <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+
+    <div>
+        {{ message }}
+    </div>
+
+    <h1>Example 'v-for' to create images and text</h1>
+
+    <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+
+    <div class="food-gallery">
+        <figure v-for="x in manyFoods" :key="x.name">
+            <img :src="x.url" :alt="x.name">
+            <figcaption>{{ x.name }}</figcaption>
+        </figure>
+    </div>
+
+    <div class="container">
+
         <h1>My Introduction</h1>
-        <div class="profile-layout">
-        <div class="about">
-            <img src="https://instagram.fmnl3-2.fna.fbcdn.net/v/t51.82787-19/941106276_18118883486166950_2917915782622553484_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GGQkGDimb_tNB19AAIwlucvxhH4obmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=4uVmpuYkwbcQ7kNvwE5PA8l&_nc_oc=AdoKYNAPrjnjqOfxX8yeruLfQLjG_7-potWRxnlskrKHyAOgRvuzGCXttIWU_1HBP_ymUW8cv1Po6lvo1vc0v3aN&_nc_zt=24&_nc_ht=instagram.fmnl3-2.fna&_nc_gid=dZ6AaBnT_CbD-3qJJDHd-Q&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUOE3-o-hQCZfrahPrUG-4G2yjLe0bXVZoA2Un68y0Sjw&oe=6B1A1422">
 
-            <div>
-                <h2>About Me</h2>
-                <p>My name is <strong>John Ethan Lee.</strong></p>
-                <p>I study at Asia Pacific College.</p>
-                <p>I live in <span>General Trias, Cavite.</span></p>
+        <div class="profile-layout">
+
+            <div class="about">
+                <img src="https://instagram.fmnl3-2.fna.fbcdn.net/v/t51.82787-19/941106276_18118883486166950_2917915782622553484_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GGQkGDimb_tNB19AAIwlucvxhH4obmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=4uVmpuYkwbcQ7kNvwE5PA8l&_nc_oc=AdoKYNAPrjnjqOfxX8yeruLfQLjG_7-potWRxnlskrKHyAOgRvuzGCXttIWU_1HBP_ymUW8cv1Po6lvo1vc0v3aN&_nc_zt=24&_nc_ht=instagram.fmnl3-2.fna&_nc_gid=dZ6AaBnT_CbD-3qJJDHd-Q&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUOE3-o-hQCZfrahPrUG-4G2yjLe0bXVZoA2Un68y0Sjw&oe=6B1A1422" alt="My profile picture">
+
+                <div>
+                    <h2>About Me</h2>
+                    <p>My name is <strong>John Ethan Lee.</strong></p>
+                    <p>I study at Asia Pacific College.</p>
+                    <p>I live in <span>General Trias, Cavite.</span></p>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+
+                <section class="card">
+                    <h2>My Hobbies</h2>
+                    <ul>
+                        <li>Playing video games</li>
+                        <li>Learning programming</li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>My Information</h2>
+
+                    <table>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Information</th>
+                        </tr>
+                        <tr>
+                            <td>Course</td>
+                            <td>BS Computer Science</td>
+                        </tr>
+                        <tr>
+                            <td>Specialization</td>
+                            <td>Cyber Security and Forensics</td>
+                        </tr>
+                        <tr>
+                            <td>Section</td>
+                            <td>BSCS-CF251</td>
+                        </tr>
+                    </table>
+                </section>
+
             </div>
         </div>
 
-        <div class="profile-grid">
-        <section class="card">
-        <h2>My Hobbies</h2>
-        <ul>
-            <li>Playing video games</li>
-            <li>Learning programming</li>
-        </ul>
-
-        </section>
-
-        <section class="card">
-        <h2>My Information</h2>
-        <table>
-            <tr>
-                <th>Detail</th>
-                <th>Information</th>
-            </tr>
-            <tr>
-                <td>Course</td>
-                <td>BS Computer Science</td>
-            </tr>
-            <tr>
-                <td>Specialization</td>
-                <td>Cyber Security and Forensics</td>
-            </tr>
-            <tr>
-                <td>Section</td>
-                <td>BSCS-CF251</td>
-            </tr>
-        </table>
-        </section>
-        </div>
-
-        </div>
-
         <a href="https://github.com/jethanlee">Visit my GitHub</a>
+
     </div>
+
+</div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 <script src="js/vue.js"></script>
-
 
 </body>
 </html>
